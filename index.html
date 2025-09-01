@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel Mašina</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    padding: 20px;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  table {
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+  }
+  th {
+    background-color: #007bff;
+    color: #fff;
+  }
+  tfoot td {
+    font-weight: bold;
+    background-color: #e9ecef;
+  }
+  span.status {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+  }
+  .online { background-color: green; }
+  .offline { background-color: red; }
+</style>
+</head>
+<body>
+
+<h1>Admin Panel Mašina</h1>
+
+<table id="machinesTable">
+  <thead>
+    <tr>
+      <th>Lokacija</th>
+      <th>Zarada</th>
+      <th>Lutke</th>
+      <th>Status</th>
+      <th>Datum/Vreme</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Beograd</td>
+      <td>1200</td>
+      <td>5</td>
+      <td><span class="status online"></span></td>
+      <td>2025-08-31 10:15</td>
+    </tr>
+    <tr>
+      <td>Novi Sad</td>
+      <td>850</td>
+      <td>3</td>
+      <td><span class="status offline"></span></td>
+      <td>2025-08-31 10:20</td>
+    </tr>
+    <tr>
+      <td>Niš</td>
+      <td>1500</td>
+      <td>7</td>
+      <td><span class="status online"></span></td>
+      <td>2025-08-31 10:25</td>
+    </tr>
+    <tr>
+      <td>Kragujevac</td>
+      <td>950</td>
+      <td>4</td>
+      <td><span class="status offline"></span></td>
+      <td>2025-08-31 10:30</td>
+    </tr>
+    <tr>
+      <td>Subotica</td>
+      <td>1100</td>
+      <td>6</td>
+      <td><span class="status online"></span></td>
+      <td>2025-08-31 10:35</td>
+    </tr>
+    <tr>
+      <td>Zrenjanin</td>
+      <td>780</td>
+      <td>2</td>
+      <td><span class="status offline"></span></td>
+      <td>2025-08-31 10:40</td>
+    </tr>
+    <tr>
+      <td>Pančevo</td>
+      <td>900</td>
+      <td>3</td>
+      <td><span class="status online"></span></td>
+      <td>2025-08-31 10:45</td>
+    </tr>
+    <tr>
+      <td>Smederevo</td>
+      <td>650</td>
+      <td>2</td>
+      <td><span class="status offline"></span></td>
+      <td>2025-08-31 10:50</td>
+    </tr>
+    <tr>
+      <td>Leskovac</td>
+      <td>1300</td>
+      <td>5</td>
+      <td><span class="status online"></span></td>
+      <td>2025-08-31 10:55</td>
+    </tr>
+    <tr>
+      <td>Vranje</td>
+      <td>720</td>
+      <td>3</td>
+      <td><span class="status offline"></span></td>
+      <td>2025-08-31 11:00</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>Total</td>
+      <td id="totalZarada"></td>
+      <td id="totalLutke"></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </tfoot>
+</table>
+
+<script>
+  // Sabiranje Zarade i Lutki
+  let table = document.getElementById("machinesTable");
+  let totalZarada = 0;
+  let totalLutke = 0;
+
+  for (let i = 0; i < table.tBodies[0].rows.length; i++) {
+      let zarada = parseFloat(table.tBodies[0].rows[i].cells[1].textContent.trim()) || 0;
+      let lutke = parseInt(table.tBodies[0].rows[i].cells[2].textContent.trim()) || 0;
+      totalZarada += zarada;
+      totalLutke += lutke;
+  }
+
+  document.getElementById("totalZarada").textContent = totalZarada;
+  document.getElementById("totalLutke").textContent = totalLutke;
+</script>
+
+</body>
+</html>
